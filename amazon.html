@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Amazon Clone (Rough)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </head>
+  <style>
+    .logo img{
+      height: 45px;
+      width: 90px;
+    }
+   /* .search{
+      width: 800px;
+    }*/
+    .smalltext{
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .smalltext1{
+      font-size: 13px;
+      font-weight: 600;
+      background-color: #1c2e4a;
+    }
+    .navbar2{
+      background-color: #1c2e4a;
+    }
+    a{
+      text-decoration: none;
+      color: white;
+    }
+    .navbar1{
+      background-color: #131A22;
+    }
+    .button{
+      background-color: #FFAE42;
+    }
+    .button1{
+      background-color: #B2BEB5;
+      border-radius: 5px;
+    }
+    .color{
+      color: black;
+    }
+
+
+
+.carousel-container {
+  position: relative;
+  /*max-width: 800px;*/
+  margin: 0 auto;
+}
+
+.carousel-wrapper {
+  display: flex;
+  overflow-x: hidden; /* Set to hidden so buttons handle the movement */
+  scroll-behavior: smooth;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+}
+
+.carousel-slide img {
+  width: 100%;
+  display: block;
+}
+
+/* Styles for navigation buttons */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 16px;
+  cursor: pointer;
+  font-size: 18px;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.nav-btn:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.prev-btn { left: 10px; }
+.next-btn { right: 10px; }
+
+
+
+
+* {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            padding: 20px;
+        }
+
+        .dashboard-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        /* Responsive Dashboard Grid Container */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Main Category Block Card */
+        .category-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .category-header h2 {
+            font-size: 1.25rem;
+            color: #111;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .arrow-btn {
+            font-size: 1.3rem;
+            color: #555;
+            transition: transform 0.2s;
+        }
+
+        .category-header:hover .arrow-btn {
+            transform: translateX(4px);
+        }
+
+        /* 2x2 Subgrid for Items */
+        .items-subgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Individual Item Container */
+        .product-item {
+            /*background: #f8f9fa;*/
+            /*border-radius: 8px;*/
+            /*padding: 12px;*/
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+
+        /* Graphic/Icon Placeholder */
+        .image-placeholder {
+            /*width: 100%;
+            height: 90px;*/
+            background: #e9ecef;
+           /* border-radius: 6px;
+            margin-bottom: 10px;*/
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .product-item p {
+            font-size: 0.85rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .till img{
+          /*width: 260%;*/
+          height: 118px;
+          border-radius: 10px;
+        }
+
+        /* Color variations for block graphics to mimic visual look */
+        .bg-blue    { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+        .bg-green   { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+        .bg-yellow  { background: linear-gradient(135deg, #fef9c3, #fef08a); }
+        .bg-pink    { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+
+        .rate{
+          padding-top: 20px;
+        }
+
+
+
+
+
+
+
+
+body {
+            /*background-color: #f4f4f4;*/
+           /* font-family: "Amazon Ember", Arial, sans-serif;
+            display: flex;*/
+            /*justify-content: center;*/
+            /*align-items: center;*/
+            /*height: 100vh;*/
+        }
+
+        
+
+        .recommendations-container {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            /*border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;*/
+            width: 100%;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .recommendations-title {
+            color: #0F1111;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.3px;
+        }
+
+        .sign-in-btn {
+            background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+            background-color: #f0c14b;
+            border: 1px solid #a88734;
+            border-top-color: #9c7e31;
+            border-radius: 12px;
+            color: #111;
+            cursor: pointer;
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 500;
+            height: 28px;
+            line-height: 26px;
+            padding: 0 100px;
+            text-align: center;
+            text-decoration: none;
+            box-sizing: border-box;
+            transition: background 0.1s;
+        }
+
+        .sign-in-btn:hover {
+            background: linear-gradient(to bottom, #f5d78e, #eeb933);
+            border-color: #846a29;
+        }
+
+        .sign-in-btn:active {
+            border-color: #846a29;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .new-customer-text {
+            color: #0F1111;
+            font-size: 11px;
+            margin: 6px 0 0 0;
+        }
+
+        .new-customer-text a {
+            color: #0066c0;
+            text-decoration: none;
+        }
+
+        .new-customer-text a:hover {
+            color: #c45500;
+            text-decoration: underline;
+        }
+
+
+
+        
+
+  </style>
+
+
+  <body>
+  <!-- <div class="container-fluid"> -->
+    <!-- <nav class="navbar"> -->
+    <div class="d-flex justify-content-evenly navbar1">
+
+ <div class="p-2 navbar1">
+    <div class="logo">
+      <a href="#"><img src="Images/Amazon.jpg"></a>
+    </div>
+  </div>
+  
+
+  <div class="p-2 text-white text-center navbar1">
+    <div class="smalltext">Deliver to Anu</div>
+  <img src="Images/location.png"><strong>New Delhi 110071</strong></div>
+
+<!-- Search -->
+
+  <div class="p-2 col-6 navbar1">
+     <div class="search button1">
+
+      <form class="d-flex" role="search">
+        <button class="btn btn-outline-#FFAE42 button1" type="submit"><div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              All
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">All Categories</a></li>
+            <li><a class="dropdown-item" href="#">Alexa Skills</a></li>
+            <li><a class="dropdown-item" href="#">Amazon Devices</a></li>
+            <li><a class="dropdown-item" href="#">Amazon Fashion</a></li>
+            <li><a class="dropdown-item" href="#">Amazon Pharmacy</a></li>
+            <li><a class="dropdown-item" href="#">Appliances</a></li>
+            <li><a class="dropdown-item" href="#">Apps & Games</a></li>
+            <li><a class="dropdown-item" href="#">Audible Audiobooks</a></li>
+            <li><a class="dropdown-item" href="#">Baby</a></li>
+            <li><a class="dropdown-item" href="#">Beauty</a></li>
+            <li><a class="dropdown-item" href="#">Books</a></li>
+            <li><a class="dropdown-item" href="#">Clothing & Accessories</a></li>
+            <li><a class="dropdown-item" href="#">Collectibles</a></li>
+            <li><a class="dropdown-item" href="#">Computer & Accessories</a></li>
+            <li><a class="dropdown-item" href="#">Deals</a></li>
+            <li><a class="dropdown-item" href="#">Electronic</a></li>
+            <li><a class="dropdown-item" href="#">Furniture</a></li>
+            <li><a class="dropdown-item" href="#">Deals</a></li>
+            <li><a class="dropdown-item" href="#">Garden & Outdoors</a></li>
+            <li><a class="dropdown-item" href="#">Gift Cards</a></li>
+            <li><a class="dropdown-item" href="#">Health & Personal Care</a></li>
+            <li><a class="dropdown-item" href="#">Kitchen</a></li>
+          </ul>
+      </div></button>
+
+        
+        <input class="form-control rounded-0" type="search" placeholder="Search Amazon.in" aria-label="Search">
+
+        <button class="btn btn-outline-#FFAE42 button" type="submit"><img src="Images/Search.png"></button>
+      </form></div>
+  </div>
+
+  <div class="p-2 text-white align-self-center navbar1">
+    <div class="nav-item dropdown navbar1">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <img src="Images/world.png">EN
+          </a>
+          <ul class="dropdown-menu">
+          
+            <span class="border-bottom">Change Language</span><br>
+            <li><input type="radio" name="r2">English - EN</input></li>
+<li><input type="radio" name="r2">हिन्दी - HI</input></li>
+<li><input type="radio" name="r2">தமிழ் - TA</input></li>
+<li><input type="radio" name="r2">తెలుగు - TE</input></li>
+<li><input type="radio" name="r2">ಕನ್ನಡ - KN</input></li>
+<li><input type="radio" name="r2">മലയാളം - ML</input></li>
+<li><input type="radio" name="r2">বাংলা - BN</input></li>
+<li><input type="radio" name="r2">मराठी - MR</input></li>
+<p><img src="Images/IN Flag.png">You are shopping on Amazon.in
+Change country/region.</p>
+          </ul>
+      </div>
+  </div>
+
+    <div class="p-2 text-white navbar1">
+      <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <div class="smalltext">Hello Devanshik</div>
+      <strong>Accounts and Lists</strong>
+          </a>
+          <ul class="dropdown-menu">
+            <div class="d-flex">
+               <div class="p-2"><strong>Your Lists<br></strong>
+ Shopping List<br>
+ Create a Wish List<br>
+ Wish from Any Website<br>
+ Baby Wishlist<br>
+ Discover Your Style<br>
+ Explore Showroom</div>
+            
+              <div class="p-2"><strong>Your Account</strong><br>
+Switch Accounts<br>
+Sign Out<br>
+Your Account<br>
+Your Orders<br>
+Your Wish List<br>
+Keep shopping for<br>
+Your Recommendations<br>
+Returns<br>
+Recalls and Product Safety Alerts<br>
+Your Prime Membership<br>
+Your Prime Video<br>
+Your Subscribe & Save Items<br>
+Memberships & Subscriptions<br>
+Your Seller Account<br>
+Content Library<br>
+Devices<br>
+Your Music Library<br>
+Register for a free Business Account</div>
+            </div>
+          </ul>
+      </div>
+    </div>
+
+
+      <div class="p-2 text-white navbar1">
+        <div class="smalltext">Returns</div>
+        <strong>& Orders</strong>
+      </div>
+
+        <div class="p-2 text-white navbar1">Cart</div>
+</div>
+
+
+
+<div class="container-fluid d-flex justify-content-start navbar2">
+  <div class="p-2 text-white smalltext1"> <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon smalltext1"><a href="#">All</a></span>
+    </button></div>
+<div class="p-2 text-white smalltext1"><a href="#">Rufus</a></div>
+<div class="p-2 text-white smalltext1"><a href="#">Bestsellers</a></div>
+<div class="p-2 text-white smalltext1"><a href="#">Prime Video</a></div>
+<div class="p-2 text-white smalltext1"><a href="#">Sell</a></div>
+<div class="p-2 text-white smalltext1"><a href="#">Hotels</a></div>
+<div class="p-2 text-white smalltext1"><a href="#">Amazon Pay</a></div>
+<div class="p-2 text-white smalltext1"><a href="#">Gift Cards</a></div>
+<div class="p-2 text-white smalltext1"><a href="#">Today's Deals</a></div>
+<div class="p-2 text-white smalltext1"><a href="#">Gift Ideas</a></div>
+<div class="p-2 text-white smalltext1"><a href="#">Buy Again</a></div>
+<div class="p-2 text-white smalltext1"><a href="#">AmazonBasics</a></div>
+<div class="p-2 text-white smalltext1"><a href="#">Health, Household & Personal Care</a></div>
+<div class="p-2 text-white smalltext1">
+  <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Browsing History
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+      </div>
+</div>
+
+<!-- Card -->
+
+
+<!-------------------------------------------- 1th row ---------------------------------------------->
+
+<div class="p-2 text-white smalltext1"><a href="#">Subscribe & Save</a></div>
+</div>
+<div class="row">
+  <div class="col d-flex justify-content-start">
+<div class="carousel-container">
+  <button class="nav-btn prev-btn" id="prevBtn">&#10094;</button>
+<div class="carousel-wrapper" id="carouselWrapper">
+
+
+    <div class="col-md-3">
+          <div class="card text-white">
+            <div class="carousel-slide">
+              <img src="Images/kit1.png" class="card-img" alt="" height="450px">
+            </div>
+            <div class="card-img-overlay">
+              <h2 class="card-title color">Shop kitchen<br>
+              must-have</h2>
+          
+            <!-- <button class="btn btn-primary">Read More</button> -->
+            </div>
+          </div>
+        </div>
+
+
+<div class="col-md-3">
+          <div class="card text-white">
+            <div class="carousel-slide">
+            <img src="Images/kit2.png" class="card-img" alt="" height="450px">
+          </div>
+            <div class="card-img-overlay">
+              <h2 class="card-title color">Shop all<br>
+                things beauty</h2>
+          
+            <!-- <button class="btn btn-primary">Read More</button> -->
+            </div>
+          </div>
+        </div>
+    
+
+
+<div class="col-md-3">
+          <div class="card text-white">
+            <div class="carousel-slide">
+            <img src="Images/kit3.png" class="card-img" alt="" height="450px">
+          </div>
+            <div class="card-img-overlay">
+              <h2 class="card-title color">Start looking<br>
+              sharp</h2>
+          
+            <!-- <button class="btn btn-primary">Read More</button> -->
+            </div>
+          </div>
+        </div>
+
+
+
+        <div class="col-md-3">
+          <div class="carousel-slide">
+          <div class="card text-white">
+            <div class="carousel-slide">
+            <img src="Images/kit4.png" class="card-img" alt="" height="450px">
+          </div>
+            <div class="card-img-overlay">
+              <h2 class="card-title color">Toys for little ones</h2>
+          
+            <!-- <button class="btn btn-primary">Read More</button> -->
+            </div>
+          </div>
+        </div>
+</div>
+
+
+
+        <div class="col-md-3">
+          <div class="card text-white">
+            <div class="carousel-slide">
+            <img src="Images/kit5.png" class="card-img" alt="" height="450px">
+          </div>
+            <div class="card-img-overlay">
+              <h2 class="card-title color">Level up<br>
+               your PC here</h2>
+          
+            <!-- <button class="btn btn-primary">Read More</button> -->
+            </div>
+          </div>
+        </div>
+
+
+
+        <div class="col-md-3">
+          <div class="card text-white">
+            <div class="carousel-slide">
+            <img src="Images/kit7.png" class="card-img" alt="" height="450px">
+          </div>
+            <div class="card-img-overlay">
+              <h2 class="card-title color">Discover books<br>
+              you can't put down</h2>
+          
+            <!-- <button class="btn btn-primary">Read More</button> -->
+            </div>
+          </div>
+       </div>
+
+       <button class="nav-btn next-btn" id="nextBtn">&#10095;</button>
+</div>
+</div>
+</div>
+</div>
+      
+<!-------------------------------------------- 2th row ---------------------------------------------->       
+
+    <h1 class="dashboard-title">Explore Store Categories</h1>
+
+    <!-- --- HTML STRUCTURE --- -->
+    <div class="dashboard-grid">
+
+        <!-- Block 1: Electronics -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('Electronics')">
+                <h2>Plug in with our electronics</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Headphones')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/h1.jpg"></div>
+                    <p>Headphones</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Tablets')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/h2.jpg"></div>
+                    <p>Tablets</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Gaming Console')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/h3.jpg"></div>
+                    <p>Gaming</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Speakers')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/h4.jpg"></div>
+                    <p>Speakers</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 2: PCs & Accessories -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Score the top PCs & Accessories</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Desktops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/k1.jpg"></div>
+                    <p>Desktops</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Laptops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/k2.jpg"></div>
+                    <p>Laptops</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Hard Drives')">
+                    <div class="image-placeholder bg-green till"><img src="Images/k3.jpg"></div>
+                    <p>Hard Drives</p>
+                </div>
+                <div class="product-item" onclick="viewItem('PC Accessories')">
+                    <div class="image-placeholder bg-green till"><img src="Images/k4.jpg"></div>
+                    <p>PC Accessories</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 3: Fitness -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('Fitness')">
+                <h2>Gear up to get fit</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Clothing')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/a1.jpg"></div>
+                    <p>Clothing</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Trackers')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/a2.jpg"></div>
+                    <p>Trackers</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Equipment')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/a3.jpg"></div>
+                    <p>Equipment</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Fitness Deals')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/a4.jpg"></div>
+                    <p>Deals</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 4: Apparel -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('Apparel under $25')">
+                <h2>Apparel under $25</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Women Apparel')">
+                    <div class="image-placeholder bg-pink till"><img src="Images/b1.jpg"></div>
+                    <p>Women</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Men Apparel')">
+                    <div class="image-placeholder bg-pink till"><img src="Images/b2.jpg"></div>
+                    <p>Men</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Girls Apparel')">
+                    <div class="image-placeholder bg-pink till"><img src="Images/b3.jpg"></div>
+                    <p>Girls</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Boys Apparel')">
+                    <div class="image-placeholder bg-pink till"><img src="Images/b4.jpg"></div>
+                    <p>Boys</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+<!-------------------------------------------- 3th row ---------------------------------------------->
+
+
+ <div class="dashboard-grid rate">
+
+        <!-- Block 1: Electronics -->
+        <div class="category-card">
+<div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Fantastic Finds for<br> Home</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+            
+                <div class="product-item" onclick="viewItem('Headphones')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/c1.jpg"></div>
+                    <p>Kitchen</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Tablets')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/c2.jpg"></div>
+                    <p>Home Decor</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Gaming Console')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/c3.jpg"></div>
+                    <p>Dining</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Speakers')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/c4.jpg"></div>
+                    <p>Smart Home</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Shine brighter with your<br> fashion faves</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Desktops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/d1.jpg"></div>
+                    <p>Jewelry</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Laptops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/d2.jpg"></div>
+                    <p>Handbags</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Hard Drives')">
+                    <div class="image-placeholder bg-green till"><img src="Images/d3.jpg"></div>
+                    <p>Footwear</p>
+                </div>
+                <div class="product-item" onclick="viewItem('PC Accessories')">
+                    <div class="image-placeholder bg-green till"><img src="Images/d4.jpg"></div>
+                    <p>Beauty</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 2: PCs & Accessories -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Unveil your radiance</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Desktops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/f1.jpg"></div>
+                    <p>Hair Care</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Laptops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/f2.jpg"></div>
+                    <p>Fragrances</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Hard Drives')">
+                    <div class="image-placeholder bg-green till"><img src="Images/f3.jpg"></div>
+                    <p>Make-up</p>
+                </div>
+                <div class="product-item" onclick="viewItem('PC Accessories')">
+                    <div class="image-placeholder bg-green till"><img src="Images/f4.jpg"></div>
+                    <p>Skin Care</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 3: Fitness -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('Fitness')">
+                <h2>levl up your PC here</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Clothing')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/g1.jpg"></div>
+                    <p>Laptops</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Trackers')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/g2.jpg"></div>
+                    <p>PCs</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Equipment')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/g3.jpg"></div>
+                    <p>Hard Drives</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Fitness Deals')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/g4.jpg"></div>
+                    <p>Monitors</p>
+                </div>
+            </div>
+        </div>
+
+    </div> 
+   
+
+
+
+<!--------------------------------- 4th row ---------------------------------->
+
+
+
+
+  <div class="dashboard-grid rate">
+
+        <!-- Block 1: Electronics -->
+        <div class="category-card">
+<div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Fashion trends in Shoes</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+            
+                <div class="product-item" onclick="viewItem('Headphones')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/l1.jpg"></div>
+                    <p>Women's</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Tablets')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/l2.jpg"></div>
+                    <p>Men's</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Gaming Console')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/l3.jpg"></div>
+                    <p>Kids'</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Speakers')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/l4.jpg"></div>
+                    <p>All shoes</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Home harmony</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Desktops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/m1.jpg"></div>
+                    <p>Kitchen essentials</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Laptops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/m2.jpg"></div>
+                    <p>Home comfort</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Hard Drives')">
+                    <div class="image-placeholder bg-green till"><img src="Images/m3.jpg"></div>
+                    <p>Decorate with eleg…</p>
+                </div>
+                <div class="product-item" onclick="viewItem('PC Accessories')">
+                    <div class="image-placeholder bg-green till"><img src="Images/m4.jpg"></div>
+                    <p>Light it Right</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 2: PCs & Accessories -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Shoes Under $50</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Desktops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/n1.jpg"></div>
+                    <p>Women's</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Laptops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/n2.jpg"></div>
+                    <p>Men's</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Hard Drives')">
+                    <div class="image-placeholder bg-green till"><img src="Images/n3.jpg"></div>
+                    <p>Girl's</p>
+                </div>
+                <div class="product-item" onclick="viewItem('PC Accessories')">
+                    <div class="image-placeholder bg-green till"><img src="Images/n4.jpg"></div>
+                    <p>Boy's</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 3: Fitness -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('Fitness')">
+                <h2>friendsWhat you need for furry, friends
+</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Clothing')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/o1.jpg"></div>
+                    <p>Dogs</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Trackers')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/o2.jpg"></div>
+                    <p>Cats</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Equipment')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/o3.jpg"></div>
+                    <p>Small Pets</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Fitness Deals')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/o4.jpg"></div>
+                    <p>Deals</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+  
+<!----------------------------------------------- 5th row ------------------------------------------->
+<div class="dashboard-grid rate">
+
+        <!-- Block 1: Electronics -->
+        <div class="category-card">
+<div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Video games &<br> accessories</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+            
+                <div class="product-item" onclick="viewItem('Headphones')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/p1.jpg"></div>
+                    <p>Xbox controllers</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Tablets')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/p2.jpg"></div>
+                    <p>Nintendo</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Gaming Console')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/p3.jpg"></div>
+                    <p>VR headsets</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Speakers')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/p4.jpg"></div>
+                    <p>PS5 accessories</p>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Have more fun with the family</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Desktops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/q1.jpg"></div>
+                    <p>Outdoor Play Sets</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Laptops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/q2.jpg"></div>
+                    <p>Learning Toys</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Hard Drives')">
+                    <div class="image-placeholder bg-green till"><img src="Images/q3.jpg"></div>
+                    <p>Action Figures</p>
+                </div>
+                <div class="product-item" onclick="viewItem('PC Accessories')">
+                    <div class="image-placeholder bg-green till"><img src="Images/q4.jpg"></div>
+                    <p>Pretend Play Toys</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 2: PCs & Accessories -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Finds in Home</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Desktops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/r1.jpg"></div>
+                    <p>Bedsheets</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Laptops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/r2.jpg"></div>
+                    <p>Pillows</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Hard Drives')">
+                    <div class="image-placeholder bg-green till"><img src="Images/r3.jpg"></div>
+                    <p>Duvet Covers</p>
+                </div>
+                <div class="product-item" onclick="viewItem('PC Accessories')">
+                    <div class="image-placeholder bg-green till"><img src="Images/r4.jpg"></div>
+                    <p>Duvet Covers</p>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+        <!-- Block 3: Fitness -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('Fitness')">
+                <h2>Deals on top categories</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Clothing')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/s1.jpg"></div>
+                    <p>Books</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Trackers')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/s2.jpg"></div>
+                    <p>Fashion</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Equipment')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/s3.jpg"></div>
+                    <p>PC</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Fitness Deals')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/s4.jpg"></div>
+                    <p>Beauty</p>
+                </div>
+            </div>
+        </div>
+
+
+ 
+    </div> 
+
+
+
+
+ <!----------------------------------------------- 6th row------------------------------------------>
+<div class="dashboard-grid rate">
+
+        <!-- Block 1: Electronics -->
+        <div class="category-card">
+<div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>New home arrivals<br> under $50</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+            
+                <div class="product-item" onclick="viewItem('Headphones')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/t1.jpg"></div>
+                    <p>Kitchen & dining</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Tablets')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/t2.jpg"></div>
+                    <p>Home improvement</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Gaming Console')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/t3.jpg"></div>
+                    <p>Décor</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Speakers')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/t4.jpg"></div>
+                    <p>Bedding & bath</p>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Discover the latest<br> arrivals</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Desktops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/u1.jpg"></div>
+                    <p>Electronics</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Laptops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/u2.jpg"></div>
+                    <p>Home</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Hard Drives')">
+                    <div class="image-placeholder bg-green till"><img src="Images/u3.jpg"></div>
+                    <p>Beauty</p>
+                </div>
+                <div class="product-item" onclick="viewItem('PC Accessories')">
+                    <div class="image-placeholder bg-green till"><img src="Images/u4.jpg"></div>
+                    <p>Fashion</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 2: PCs & Accessories -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Accessorize your life</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Desktops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/v1.jpg"></div>
+                    <p>Fashion accessories</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Laptops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/v2.jpg"></div>
+                    <p>Men's accessories</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Hard Drives')">
+                    <div class="image-placeholder bg-green till"><img src="Images/v3.jpg"></div>
+                    <p>Healthy and Beauty</p>
+                </div>
+                <div class="product-item" onclick="viewItem('PC Accessories')">
+                    <div class="image-placeholder bg-green till"><img src="Images/v4.jpg"></div>
+                    <p>Sports</p>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+        <!-- Block 3: Fitness -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('Fitness')">
+                <h2>Step into style</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Clothing')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/w1.jpg"></div>
+                    <p>Women's clothing</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Trackers')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/w2.jpg"></div>
+                    <p>Women's shoes</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Equipment')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/w3.jpg"></div>
+                    <p>Men's clothing</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Fitness Deals')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/w4.jpg"></div>
+                    <p>Men's shoes</p>
+                </div>
+            </div>
+        </div>
+
+</div>
+   
+
+
+
+
+<!----------------------------------------------- 7th row------------------------------------------>
+<div class="dashboard-grid rate">
+
+        <!-- Block 1: Electronics -->
+        <div class="category-card">
+<div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Level up your beauty<br> routine</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+            
+                <div class="product-item" onclick="viewItem('Headphones')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/qq1.jpg"></div>
+                    <p>Makeup</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Tablets')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/qq2.jpg"></div>
+                    <p>Brushes</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Gaming Console')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/qq3.jpg"></div>
+                    <p>Sponges</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Speakers')">
+                    <div class="image-placeholder bg-blue till"><img src="Images/qq4.jpg"></div>
+                    <p>Mirrors</p>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Handpicked home<br> theater</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Desktops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/ww1.jpg"></div>
+                    <p>Televisions</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Laptops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/ww2.jpg"></div>
+                    <p>Speakers</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Hard Drives')">
+                    <div class="image-placeholder bg-green till"><img src="Images/ww3.jpg"></div>
+                    <p>Soundbars</p>
+                </div>
+                <div class="product-item" onclick="viewItem('PC Accessories')">
+                    <div class="image-placeholder bg-green till"><img src="Images/ww4.jpg"></div>
+                    <p>Projectors</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 2: PCs & Accessories -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('PCs & Accessories')">
+                <h2>Curate your space</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Desktops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/z1.jpg"></div>
+                    <p>CandlesCandles</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Laptops')">
+                    <div class="image-placeholder bg-green till"><img src="Images/z2.jpg"></div>
+                    <p>Stylish pillow</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Hard Drives')">
+                    <div class="image-placeholder bg-green till"><img src="Images/z3.jpg"></div>
+                    <p>Indoor gardening</p>
+                </div>
+                <div class="product-item" onclick="viewItem('PC Accessories')">
+                    <div class="image-placeholder bg-green till"><img src="Images/z4.jpg"></div>
+                    <p>Storage organization</p>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+        <!-- Block 3: Fitness -->
+        <div class="category-card">
+            <div class="category-header" onclick="viewCategory('Fitness')">
+                <h2>Look your best this<br> season</h2>
+                <span class="arrow-btn">&rsaquo;</span>
+            </div>
+            <div class="items-subgrid">
+                <div class="product-item" onclick="viewItem('Clothing')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/tt.jpg"></div>
+                    <p>For Her</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Trackers')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/tt1.jpg"></div>
+                    <p>For Him</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Equipment')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/tt2.jpg"></div>
+                    <p>For Teens</p>
+                </div>
+                <div class="product-item" onclick="viewItem('Fitness Deals')">
+                    <div class="image-placeholder bg-yellow till"><img src="Images/tt3.jpg"></div>
+                    <p>For Kids</p>
+                </div>
+            </div>
+        </div>
+
+</div>
+
+
+
+   <!--------------------------------- 7th row  ------------------------------------------------------>
+
+<div class="recommendations-container mt-5">
+        <h2 class="recommendations-title">See personalized recommendations</h2>
+        <button class="sign-in-btn" id="signInBtn">Sign in</button>
+        <p class="new-customer-text">New customer? <a href="#" id="startHereLink">Start here.</a></p>
+    </div>
+
+
+    <div class="text-white bg-dark text-center mt-5 p-2">
+      <h6>Back to Top</h6>
+    </div>
+
+
+<div class="text-white bg-black d-flex gap-5 px-5">
+
+  <div class="mt-4">
+  <h6>Get to Know Us</h6>
+   <p>Careers<br>
+   Blog<br>
+   About Amazon<br>
+   Investor Relations<br>
+   Amazon Devices<br>
+   Amazon Science</p>
+ </div>
+
+<div class="mt-4">
+   <h6>Make Money with Us</h6>
+<p>Sell products on Amazon<br>
+Sell on Amazon Business<br>
+Sell apps on Amazon<br>
+Become an Affiliate<br>
+Advertise Your Products<br>
+Self-Publish with Us<br>
+Host an Amazon Hub<br>
+›See More Make Money<br> with Us</p>
+</div>
+
+
+
+<div class="mt-4">
+   <h6>Amazon Payment Products</h6>
+<p>Amazon Business Card<br>
+Shop with Points<br>
+Reload Your Balance<br>
+Amazon Currency Converter</p>
+</div>
+
+
+<div class="mt-4">
+  <h6>Let Us Help You</h6>
+
+<p>Your Account<br>
+
+Your Orders<br>
+Shipping Rates &<br>
+ Policies<br>
+
+Returns &<br>
+ Replacements<br>
+
+Manage Your<br>
+ Content and Devices
+Help</p>
+</div>
+
+<div class="border-bottom">
+  <a href="#"><img src="Images/Amazon.jpg"></a>
+</div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+</div>
+        
+  
+
+
+
+
+
+
+
+
+
+</div>
+</body>
+</html>
+<script>
+  
+const wrapper = document.getElementById('carouselWrapper');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+nextBtn.addEventListener('click', () => {
+  // Get the width of a single slide dynamically
+  const slideWidth = wrapper.clientWidth;
+  wrapper.scrollBy({ left: slideWidth, behavior: 'smooth' });
+});
+
+prevBtn.addEventListener('click', () => {
+  const slideWidth = wrapper.clientWidth;
+  wrapper.scrollBy({ left: -slideWidth, behavior: 'smooth' });
+});
+
+function viewCategory(categoryName) {
+            alert("Navigating to full collection: " + categoryName);
+        }
+
+        // Trigger action when clicking specific items
+        function viewItem(itemName) {
+            alert("Opening product details for: " + itemName);
+            // Dynamic behavior can be injected here (e.g., routing, modal windows, network requests)
+        }
+
+
+
+document.getElementById('signInBtn').addEventListener('click', function() {
+            alert('Sign in button clicked! Redirecting to login page...');
+        });
+
+        document.getElementById('startHereLink').addEventListener('click', function(event) {
+            event.preventDefault();
+            alert('Start here link clicked! Redirecting to registration page...');
+        });
+
+
+</script>
+
+
